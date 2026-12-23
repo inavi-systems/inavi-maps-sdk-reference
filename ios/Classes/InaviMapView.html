@@ -19,7 +19,7 @@
       <p class="header-col header-col--primary">
         <a class="header-link" href="../index.html">
           <img class="header-icon" src="../img/inavi.png" />
-          <span class='header-tag'>iNaviMaps SDK for iOS 0.22.3</span>
+          <span class='header-tag'>iNaviMaps SDK for iOS 0.23.0</span>
         </a>
         
       </p>
@@ -69,6 +69,9 @@
               </li>
               <li class="nav-group-task">
                 <a class="nav-group-task-link" href="../Classes/INVFloor.html">INVFloor</a>
+              </li>
+              <li class="nav-group-task">
+                <a class="nav-group-task-link" href="../Classes/INVPlace.html">INVPlace</a>
               </li>
             </ul>
           </li>
@@ -2003,6 +2006,9 @@
                       <div class="abstract">
                         <p>실내지도 활성화 여부를 나타내는 속성.</p>
 
+<p>활성화하면 카메라 위치와 줌에 따라 자동으로 표출됩니다.
+<code>setIndoorPlace:floorId:</code>로 장소를 지정한 동안에는 수동으로, 지정한 장소가 계속 표출됩니다.</p>
+
 <p>기본값은 <code>YES</code>입니다.</p>
 
                       </div>
@@ -2071,6 +2077,135 @@
                               <td>
                                 <div>
                                   <p>설정할 층 정보.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)InaviMapView(im)getIndoorPlacesWithCompletion:"></a>
+                    <a name="//apple_ref/objc/Method/-getIndoorPlacesWithCompletion:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)InaviMapView(im)getIndoorPlacesWithCompletion:">-getIndoorPlacesWithCompletion:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>실내지도를 제공하는 전체 장소와 각 장소의 층을 조회합니다.</p>
+
+<p>장소 정보를 이미 받았으면 바로, 아니면 받은 뒤에 메인 스레드에서 <code>completion</code>을 한 번 호출합니다.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">getIndoorPlacesWithCompletion</span><span class="p">:</span>
+    <span class="p">(</span><span class="n">nonnull</span> <span class="kt">void</span> <span class="p">(</span><span class="o">^</span><span class="p">)(</span><span class="n">NSArray</span><span class="o">&lt;</span><span class="n"><a href="../Classes/INVPlace.html">INVPlace</a></span> <span class="o">*&gt;</span> <span class="o">*</span><span class="n">_Nonnull</span><span class="p">))</span><span class="nv">completion</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">getIndoorPlaces</span><span class="p">(</span><span class="nv">completion</span><span class="p">:</span> <span class="kd">@escaping</span> <span class="p">([</span><span class="kt"><a href="../Classes/INVPlace.html">INVPlace</a></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kt">Void</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>completion</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>전체 장소 목록을 전달받는 블록.</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/c:objc(cs)InaviMapView(im)setIndoorPlace:floorId:"></a>
+                    <a name="//apple_ref/objc/Method/-setIndoorPlace:floorId:" class="dashAnchor"></a>
+                    <a class="token" href="#/c:objc(cs)InaviMapView(im)setIndoorPlace:floorId:">-setIndoorPlace:<wbr>floorId:<wbr></a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>실내지도로 표출할 장소와 층을 지정합니다.</p>
+
+<p>실내지도는 기본적으로 자동이며, 카메라 위치와 줌에 따라 장소가 표출되거나 숨겨집니다.
+장소를 직접 지정하면 수동으로 바뀌어, 카메라와 관계없이 지정한 장소가 계속 표출됩니다.
+<code>placeId</code>에 <code>nil</code>을 전달하면 지정이 해제되고 자동으로 돌아갑니다. 카메라는 이동하지 않습니다.</p>
+
+<ul>
+<li><code><a href="../Classes/InaviMapView.html#/c:objc(cs)InaviMapView(py)indoorMapEnabled">indoorMapEnabled</a></code>가 <code>NO</code>이면 표출되지 않으며, 다시 <code>YES</code>로 바꾸면 지정한 장소가 표출됩니다.</li>
+<li>실내지도 데이터가 제공되는 줌보다 축소하거나 실내지도를 지원하지 않는 지도 스타일이면 화면에 보이지 않지만, 지정은 유지됩니다.</li>
+<li>장소나 층을 찾을 수 없으면 무시하고 현재 상태를 유지합니다.</li>
+<li><p>장소 정보를 받기 전에 지정하면 받은 뒤에 표출됩니다. 이때 장소나 층을 찾을 수 없으면 자동으로 돌아갑니다.</p></li>
+</ul>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Objective-C</p>
+                          <pre class="highlight objective_c"><code><span class="k">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">setIndoorPlace</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSNumber</span> <span class="o">*</span><span class="p">)</span><span class="nv">placeId</span>
+               <span class="nf">floorId</span><span class="p">:(</span><span class="n">nullable</span> <span class="n">NSString</span> <span class="o">*</span><span class="p">)</span><span class="nv">floorId</span><span class="p">;</span></code></pre>
+
+                        </div>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">func</span> <span class="nf">setIndoorPlace</span><span class="p">(</span><span class="n">_</span> <span class="nv">placeId</span><span class="p">:</span> <span class="kt">NSNumber</span><span class="p">?,</span> <span class="nv">floorId</span><span class="p">:</span> <span class="kt">String</span><span class="p">?)</span></code></pre>
+
+                        </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>placeId</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>표출할 장소 ID. <code>nil</code>이면 지정을 해제합니다.</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>floorId</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>표출할 층 ID. <code>nil</code>이면 마지막으로 선택한 층, 없으면 기본 층을 표출합니다.</p>
                                 </div>
                               </td>
                             </tr>
